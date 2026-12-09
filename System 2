@@ -1,0 +1,35 @@
+#include <Servo.h>
+
+Servo myServo;
+int pos = 90;
+int rightEye;
+int leftEye;
+
+void setup() {
+  myServo.attach(9);
+  myServo.write(90);
+  Serial.begin(9600);
+}
+
+void loop() {
+  rightEye = analogRead(A0);
+  leftEye = analogRead(A1);
+
+  Serial.print("Right: ");
+  Serial.print(rightEye);
+  Serial.print("  Left: ");
+  Serial.println(leftEye);
+
+  if (rightEye > leftEye + 30) {
+    pos = pos + 2;
+  }
+  else if (leftEye > rightEye + 30) {
+    pos = pos - 2;
+  }
+
+  if (pos > 180) pos = 180;
+  if (pos < 0) pos = 0;
+
+  myServo.write(pos);
+  delay(50);
+}
