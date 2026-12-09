@@ -1,0 +1,20 @@
+#include <Servo.h>
+Servo roofServo;
+int rainSensor = A2;
+
+void setup() {
+  roofServo.attach(10);
+  roofServo.write(0); // السطح مفتوح
+}
+
+void loop() {
+  int rainValue = analogRead(rainSensor);
+  
+  // لو القيمة قلت عن 800 يبقى فيه مطر
+  if (rainValue < 800) {
+    roofServo.write(90); // اقفل السطح
+  } else {
+    roofServo.write(0); // افتح السطح
+  }
+  delay(200);
+}
